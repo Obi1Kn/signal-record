@@ -1,0 +1,53 @@
+{
+ "_note": "Tiny offline fixtures. bitview_response and fng_response mimic the shape of the real API replies (values shortened).",
+ "rsi_closes": [
+  100,
+  102,
+  101,
+  103,
+  106,
+  105,
+  104,
+  107,
+  110,
+  109,
+  111,
+  110,
+  112,
+  115,
+  114,
+  110
+ ],
+ "rsi_expected": {
+  "14": 76.9,
+  "15": 66.0
+ },
+ "bitview_response": {
+  "version": 1,
+  "index": "day1",
+  "type": "Dollars",
+  "start": 4017,
+  "end": 4021,
+  "data": [
+   100.0,
+   null,
+   102.5,
+   103.0
+  ]
+ },
+ "fng_response": {
+  "name": "Fear and Greed Index",
+  "data": [
+   {
+    "value": "12",
+    "value_classification": "Extreme Fear",
+    "timestamp": "1734566400"
+   },
+   {
+    "value": "91",
+    "value_classification": "Extreme Greed",
+    "timestamp": "1734480000"
+   }
+  ]
+ }
+}
