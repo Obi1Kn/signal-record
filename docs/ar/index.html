@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ماذا حدث بعد الإشارة؟ فحص عشر إشارات للبيتكوين</title>
+<meta name="description" content="مؤشر RSI تحت 30، والخوف الشديد، والسعر تحت السعر المحقق، وتقاطع الموت وغيرها: كم مرة ظهرت كل إشارة، وكم مرة كان سعر البيتكوين أعلى بعدها مقارنة بالأيام العادية. بيانات، وليست توصية.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://obi1kn.github.io/signal-record/ar/">
+<link rel="alternate" hreflang="en" href="https://obi1kn.github.io/signal-record/">
+<link rel="alternate" hreflang="ar" href="https://obi1kn.github.io/signal-record/ar/">
+<link rel="alternate" hreflang="x-default" href="https://obi1kn.github.io/signal-record/">
+<link rel="stylesheet" href="../app.css">
+</head>
+<body>
+<div class="made">من إنتاج <a href="https://quant.btcacademy.online/tools/signal-record?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=signal-record">Quant، منصة بيانات البيتكوين من أكاديمية البيتكوين العربية</a></div>
+<main class="container">
+  <div class="top"><p class="eyebrow">// SIGNAL RECORD · 10 SIGNALS · SINCE 2014</p><a class="lang" href="../" lang="en" hreflang="en" dir="ltr">English</a></div>
+  <h1>ماذا حدث بعد الإشارة؟</h1>
+  <p class="sub">عشر إشارات معروفة للبيتكوين، مفحوصة على التاريخ. لكل إشارة: كم مرة ظهرت، وكم مرة كان السعر أعلى بعدها، وهل اختلفت النتيجة عن يوم عادي.</p>
+  <p class="foot warn">قراءة وصفية للماضي، وليست نصيحة استثمارية. النتائج السابقة لا تتنبأ بالنتائج القادمة.</p>
+  <div class="kpis" id="kpis"><div class="kpi"><div class="l">جارٍ التحميل...</div></div></div>
+  <div class="card"><h2>كم مرة كان السعر أعلى لاحقاً؟</h2><p class="note">اختر المدة. كلما ابتعدت النقطة عن الخط، اختلفت الإشارة أكثر عن اليوم العادي. افتح أي سطر لترى كل حالاته.</p>
+    <div class="tabs" id="tabs"><button data-h="30">30 يوماً</button><button data-h="90" class="on">90 يوماً</button><button data-h="180">180 يوماً</button><button data-h="365">سنة</button></div>
+    <div class="key"><span><em class="d"></em>بعد الإشارة</span><span><em class="h"></em>بعد الإشارة، أقل من 10 حالات</span><span><em class="t"></em>كل الأيام في الفترة نفسها</span></div>
+    <div id="list"></div>
+    <div class="axr"><div></div><div class="ax"><span style="left:0">0%</span><span style="left:50%">50%</span><span style="left:100%">100%</span></div><div></div></div>
+  </div>
+  <div class="card how"><h2>كيف تقرأها</h2><ul>
+    <li><strong>المقارنة أهم من النسبة.</strong> صعد البيتكوين في معظم هذه الفترة، فكان السعر أعلى لاحقاً بعد أغلب الأيام العادية أيضاً. لا تقول الإشارة شيئاً إلا إذا اختلفت عن ذلك.</li>
+    <li><strong>تبدأ الحالة</strong> في أول يوم يتحقق فيه الشرط بعد أكثر من 30 يوماً من دونه، فتُحسب الإشارة المتقطعة مرة واحدة. وإذا كان الشرط متحققاً في أول يوم من البيانات فلا يُحسب. ومع ذلك تتداخل حالات الإشارات المختلفة: قد يصف عدد منها الهبوط نفسه.</li>
+    <li><strong>الحالات القليلة لا تثبت الكثير.</strong> قد تكون سبع حالات من سبع مجرد صدفة. السطور التي لها أقل من 10 حالات تظهر بنقطة مفرغة.</li>
+    <li>لا تدخل الحالات الحديثة في مدة إلا بعد مرور أيامها. ويبدأ الحساب من 2014، لأن الأسعار قبلها كانت من سوق ضيقة جداً.</li>
+    <li>الحدود المستعملة هي الشائعة بين الناس، ولم نخترها لتناسب النتيجة.</li>
+  </ul></div>
+  <p class="foot">البيانات: الإغلاق اليومي والسعر المحقق من <a href="https://bitview.space">Bitview (bitview.space)</a> برخصة <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. مؤشر الخوف والطمع من <a href="https://alternative.me/crypto/fear-and-greed-index/">alternative.me</a>. مؤشر RSI والمتوسطات والحالات والنسب من حسابات هذا المشروع المفتوح، وتُحدّث يومياً. <span id="gen"></span></p>
+  <p class="foot">قراءة تعليمية لبيانات سابقة. ليست نصيحة استثمارية ولا توقعاً.</p>
+  <p class="foot"><a href="https://github.com/Obi1Kn/signal-record">الكود مفتوح المصدر</a> بترخيص MIT. من إنتاج <a href="https://quant.btcacademy.online/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=signal-record">Quant</a>.</p>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>

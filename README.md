@@ -2,7 +2,7 @@
 
 **Ten famous Bitcoin signals, checked against every time they fired since 2014, and compared with what an ordinary day would have shown.**
 
-Live demo: https://obi1kn.github.io/signal-record/
+Live demo: https://obi1kn.github.io/signal-record/ ([العربية](https://obi1kn.github.io/signal-record/ar/))
 
 ![screenshot](docs/screenshot.png)
 

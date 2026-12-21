@@ -6,61 +6,16 @@
 <title>What happened after the signal? Ten Bitcoin signals checked against history</title>
 <meta name="description" content="RSI below 30, extreme fear, price below realized price, the death cross and more: how often each Bitcoin signal fired, and how often price was higher later compared with ordinary days. Descriptive history, not advice.">
 <meta name="color-scheme" content="light dark">
-<style>
-:root { --bg:#f7f8fa; --card:#ffffff; --border:rgba(0,0,0,.09); --text:#121721; --text2:#4a5567; --text3:#6b7688; --accent:#b45309; --dot:#d97706; --blue:#2f6fde; --track:rgba(0,0,0,.10); --hover:rgba(0,0,0,.025); }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#0a0e14; --card:#131820; --border:rgba(255,255,255,.07); --text:#e8ecf1; --text2:#a3aebf; --text3:#7d889b; --accent:#f59e0b; --dot:#f59e0b; --blue:#6d9bf1; --track:rgba(255,255,255,.12); --hover:rgba(255,255,255,.03); }
-}
-*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
-body { font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--text); line-height:1.6; }
-a { color:var(--blue); }
-.made { background:var(--card); border-bottom:1px solid var(--border); padding:10px 20px; font-size:14px; text-align:center; }
-.made a { font-weight:600; text-decoration:none; } .made a:hover { text-decoration:underline; }
-.container { max-width:1040px; margin:0 auto; padding:28px 18px 56px; }
-.eyebrow { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:12px; color:var(--accent); }
-h1 { font-size:clamp(26px,4vw,38px); line-height:1.2; margin:8px 0 10px; }
-h2 { font-size:17px; margin-bottom:4px; }
-.sub { color:var(--text2); max-width:820px; } .note { color:var(--text3); font-size:13px; margin-bottom:10px; }
-.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:18px; margin-top:14px; }
-.kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:18px; }
-.kpi { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:14px 16px; }
-.kpi .l { color:var(--text2); font-size:13px; } .kpi .v { font-size:24px; font-weight:800; } .kpi .s { color:var(--text3); font-size:12.5px; }
-@media (max-width:800px) { .kpis { grid-template-columns:repeat(2,minmax(0,1fr)); } .kpi .v { font-size:20px; } }
-table { width:100%; border-collapse:collapse; font-size:14px; }
-th, td { padding:7px 6px; border-bottom:1px solid var(--border); text-align:left; white-space:nowrap; }
-th { color:var(--text3); font-weight:600; font-size:12.5px; }
-th.n, td.n { text-align:right; font-variant-numeric:tabular-nums; }
-.scroll { overflow-x:auto; }
-.tabs { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 10px; }
-.tabs button { background:var(--card); color:var(--text2); border:1px solid var(--border); border-radius:8px; padding:6px 12px; font:inherit; font-size:13px; cursor:pointer; }
-.tabs button.on { color:var(--text); border-color:var(--accent); }
-.key { display:flex; gap:18px; flex-wrap:wrap; color:var(--text2); font-size:13px; margin:4px 0 8px; } .key span { display:inline-flex; align-items:center; gap:7px; } .key em { display:inline-block; }
-.key .d { width:12px; height:12px; border-radius:50%; background:var(--dot); } .key .h { width:12px; height:12px; border-radius:50%; border:2px solid var(--dot); } .key .t { width:2px; height:16px; background:var(--text2); }
-.grp { color:var(--text2); font-size:14px; margin:18px 0 4px; font-weight:700; }
-.sg { border-top:1px solid var(--border); }
-.sg summary { list-style:none; cursor:pointer; display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1.6fr) minmax(0,.95fr); gap:16px; align-items:center; padding:12px 4px; }
-.sg summary::-webkit-details-marker { display:none; } .sg summary:hover, .sg[open] summary { background:var(--hover); } .sg summary:focus-visible { outline:2px solid var(--blue); border-radius:6px; }
-.sg .nm { font-weight:600; } .sg .nm small { display:block; color:var(--text3); font-weight:400; font-size:12.5px; padding-left:16px; }
-.sg .nm::before { content:"\25B8"; display:inline-block; width:16px; color:var(--text3); transition:transform .15s; } .sg[open] .nm::before { transform:rotate(90deg); }
-.chip { display:inline-block; font-size:11.5px; font-weight:600; border:1px solid var(--accent); color:var(--accent); border-radius:99px; padding:0 8px; margin-left:6px; }
-.trk { position:relative; height:26px; } .trk i { position:absolute; top:12px; height:2px; background:var(--track); left:0; right:0; }
-.trk .gap { background:var(--text3); right:auto; }
-.trk b { position:absolute; border-radius:50%; width:14px; height:14px; top:6px; margin-left:-7px; background:var(--dot); box-shadow:0 0 0 2px var(--card); }
-.trk b.few { background:var(--card); border:2px solid var(--dot); } .trk u { position:absolute; width:2px; height:18px; top:4px; margin-left:-1px; background:var(--text2); }
-.ax { position:relative; height:18px; color:var(--text3); font-size:11.5px; } .ax span { position:absolute; transform:translateX(-50%); } .ax span:first-child { transform:none; } .ax span:last-child { transform:translateX(-100%); }
-.axr { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1.6fr) minmax(0,.95fr); gap:16px; padding:0 4px; }
-.sg .r { text-align:right; } .sg .r strong { font-size:16px; } .sg .r small { display:block; color:var(--text3); font-size:12.5px; }
-.sg .in { padding:4px 4px 16px; } .sg .in p { color:var(--text2); font-size:14px; margin-bottom:8px; }
-@media (max-width:640px) { .sg summary { grid-template-columns:minmax(0,1fr) auto; gap:2px 12px; } .sg .trk { grid-column:1 / -1; grid-row:2; } .axr { grid-template-columns:1fr; } .axr > :first-child, .axr > :last-child { display:none; } }
-.how li { margin:6px 0; color:var(--text2); } .how ul { padding-left:20px; }
-.foot { font-size:13px; color:var(--text3); margin-top:16px; }
-.warn { border-left:3px solid var(--accent); padding-left:10px; }
-</style>
+<link rel="canonical" href="https://obi1kn.github.io/signal-record/">
+<link rel="alternate" hreflang="en" href="https://obi1kn.github.io/signal-record/">
+<link rel="alternate" hreflang="ar" href="https://obi1kn.github.io/signal-record/ar/">
+<link rel="alternate" hreflang="x-default" href="https://obi1kn.github.io/signal-record/">
+<link rel="stylesheet" href="app.css">
 </head>
 <body>
 <div class="made">Built by <a href="https://quant.btcacademy.online/en/tools/signal-record?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=signal-record">Quant, the Bitcoin data platform of BTC Academy</a></div>
 <main class="container">
-  <p class="eyebrow">// SIGNAL RECORD · 10 SIGNALS · SINCE 2014</p>
+  <div class="top"><p class="eyebrow">// SIGNAL RECORD · 10 SIGNALS · SINCE 2014</p><a class="lang" href="ar/" lang="ar" hreflang="ar">العربية</a></div>
   <h1>What happened after the signal?</h1>
   <p class="sub">Ten well-known Bitcoin signals, checked against history. For each one: how many times it fired, how often price was higher afterwards, and whether that was any different from an ordinary day.</p>
   <p class="foot warn">Descriptive history, not investment advice. Past results do not predict future results.</p>
@@ -82,86 +37,6 @@ th.n, td.n { text-align:right; font-variant-numeric:tabular-nums; }
   <p class="foot">An educational reading of past data. Not investment advice and not a forecast. Past results do not predict future results.</p>
   <p class="foot">Open source under the MIT licence. Made by <a href="https://quant.btcacademy.online/en/?utm_source=github&amp;utm_medium=oss&amp;utm_campaign=signal-record">Quant</a>.</p>
 </main>
-<script>
-(function () {
-  var NAMES = {
-    rsi30: ['RSI below 30', 'called oversold'], fear10: ['Extreme fear', 'Fear & Greed at 10 or lower'],
-    below_realized: ['Price below realized price', 'the average holder is at a loss'], below_200w: ['Price below the 200-week average', 'the long-term line'],
-    death_cross: ['Death cross', '50-day average under the 200-day'], rsi70: ['RSI above 70', 'called overbought'],
-    greed90: ['Extreme greed', 'Fear & Greed at 90 or higher'], mvrv3: ['MVRV above 3', 'price at three times the average cost'],
-    mayer24: ['Mayer Multiple above 2.4', 'price far above the 200-day average'], golden_cross: ['Golden cross', '50-day average over the 200-day']
-  };
-  var GROUP = { low: 'Signals of fear or weakness', high: 'Signals of greed or strength' };
-  var $ = function (id) { return document.getElementById(id); };
-  var el = function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
-  var n0 = function (v) { return Math.round(v).toLocaleString('en-US'); };
-  var dl = function (iso) { return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); };
-  var pct = function (v) { if (v == null) return '-'; var r = Math.round(v); return (r > 0 ? '+' : r < 0 ? '−' : '') + Math.abs(r) + '%'; };
-  var kpi = function (l, v, s) { var d = el('div', 'kpi'); d.append(el('div', 'l', l), el('div', 'v', v), el('div', 's', s)); return d; };
-  var D, H = '90', open = {};
-
-  function table(s) {
-    var w = el('div', 'scroll'), t = el('table'), th = el('thead'), hr = el('tr'), b = el('tbody');
-    ['Signal date', 'Price then', '30 days', '90 days', '180 days', '1 year'].forEach(function (x, i) { hr.append(el('th', i ? 'n' : '', x)); });
-    th.append(hr);
-    s.episodes.slice().reverse().forEach(function (e) {
-      var r = el('tr'); r.append(el('td', '', dl(e.date)), el('td', 'n', '$' + n0(e.price)));
-      ['30', '90', '180', '365'].forEach(function (h) { r.append(el('td', 'n', pct(e[h]))); });
-      b.append(r);
-    });
-    t.append(th, b); w.append(t); return w;
-  }
-
-  function row(s) {
-    var a = s.after[H], z = s.all[H], N = NAMES[s.id] || [s.id, ''], few = a.n < (D.few || 10);
-    var d = el('details', 'sg'), m = el('summary'), nm = el('div', 'nm', N[0]);
-    if (s.active) nm.append(el('span', 'chip', 'on now'));
-    nm.append(el('small', '', N[1]));
-    var t = el('div', 'trk'); t.append(el('i'));
-    if (a.share != null) { var g = el('i', 'gap'); g.style.left = Math.min(a.share, z.share) + '%'; g.style.width = Math.abs(a.share - z.share) + '%'; t.append(g); }
-    var u = el('u'); u.style.left = z.share + '%'; t.append(u);
-    if (a.share != null) { var p = el('b', few ? 'few' : ''); p.style.left = a.share + '%'; t.append(p); }
-    var main = a.n ? a.up + ' of ' + a.n : 'no finished cases';
-    var sub = (a.share != null ? Math.round(a.share) + '%' : '-') + ', all days ' + Math.round(z.share) + '%';
-    var r = el('div', 'r'); r.append(el('strong', '', main), el('small', '', sub));
-    m.append(nm, t, r); m.setAttribute('aria-label', N[0] + '. Price higher later: ' + main + '. ' + sub + '.');
-    var box = el('div', 'in');
-    box.append(el('p', '', 'Rule: ' + s.rule + '.'));
-    if (a.n) box.append(el('p', '', 'Typical change (median) over this horizon: ' + pct(a.median) + '. Worst case ' + pct(a.worst) + ', best case ' + pct(a.best) + '. Counted since ' + s.from.slice(0, 4) + '.'));
-    box.append(table(s));
-    d.append(m, box); d.open = !!open[s.id];
-    d.addEventListener('toggle', function () { open[s.id] = d.open; });
-    return d;
-  }
-
-  function draw() {
-    var L = $('list'); L.innerHTML = '';
-    ['low', 'high'].forEach(function (k) {
-      L.append(el('p', 'grp', GROUP[k]));
-      D.signals.filter(function (s) { return s.side === k; }).forEach(function (s) { L.append(row(s)); });
-    });
-  }
-
-  fetch('data/signal-record.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-    D = d; if (!d.signals || !d.signals.length) throw 0;
-    var on = d.signals.filter(function (s) { return s.active; }), lo = on.filter(function (s) { return s.side === 'low'; }).length;
-    var tot = d.signals.reduce(function (a, s) { return a + s.episodes.length; }, 0);
-    var small = d.signals.filter(function (s) { return s.episodes.length < (d.few || 10); }).length;
-    var k = $('kpis'); k.innerHTML = '';
-    k.append(kpi('Signals on now', on.length + ' / ' + d.signals.length, lo + ' fear or weakness, ' + (on.length - lo) + ' greed or strength'),
-      kpi('Past episodes counted', n0(tot), 'since 2014, all ten together'),
-      kpi('Signals with few cases', small + ' / ' + d.signals.length, 'fewer than 10: read with care'),
-      kpi('Bitcoin price', '$' + n0(d.price), 'daily close, ' + dl(d.updated)));
-    if (d.generated) $('gen').textContent = 'Last build: ' + d.generated.replace('T', ' ').replace('+00:00', ' UTC') + '.';
-    draw();
-    document.querySelectorAll('#tabs button').forEach(function (b) {
-      b.addEventListener('click', function () {
-        document.querySelectorAll('#tabs button').forEach(function (z) { z.classList.remove('on'); });
-        b.classList.add('on'); H = b.dataset.h; draw();
-      });
-    });
-  }).catch(function () { var k = $('kpis'); k.innerHTML = ''; k.append(kpi('', '', 'Could not load data/signal-record.json.')); });
-})();
-</script>
+<script src="app.js"></script>
 </body>
 </html>
